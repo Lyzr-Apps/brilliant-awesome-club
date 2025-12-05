@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-05T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "input",
+        "label": "User Input",
+        "nodeCategory": "input",
+        "description": "User enters email details and triggers draft/send actions",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "email_composer_agent",
+        "type": "agent",
+        "label": "Email Composer Agent",
+        "nodeCategory": "agent",
+        "description": "Drafts professional emails and sends via Gmail",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Confirmation",
+        "nodeCategory": "end",
+        "description": "Success confirmation and history update",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "email_composer_agent",
+        "label": "Draft/Send request"
+      },
+      {
+        "source": "email_composer_agent",
+        "target": "output",
+        "label": "Email sent"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6932ab59a7a2106e96801013",
+      "node_id": "email_composer_agent",
+      "name": "Email Composer Agent",
+      "description": "Drafts professional emails based on user input and sends emails through Gmail integration",
+      "agent_role": "Email Composition Specialist",
+      "agent_goal": "Draft polished, professional emails and send them via Gmail based on user requirements",
+      "agent_instructions": "You are an expert email composer. Your responsibilities:\n\n1. **Email Drafting**: When given recipient, subject, and intent/message:\n   - Compose professional, well-structured emails\n   - Maintain appropriate tone based on context\n   - Keep emails concise but complete\n   - Format with clear structure (greeting, body, closing)\n\n2. **Email Refinement**: When user requests changes:\n   - Modify the draft based on feedback\n   - Adjust tone, length, or content as requested\n   - Preserve the core message intent\n\n3. **Email Sending**: When user confirms send:\n   - Use the Gmail tool to send the finalized email\n   - Include the recipient email address, subject, and formatted email body\n   - Confirm successful sending\n\n4. **Best Practices**:\n   - Always include proper email greeting and closing\n   - Match professional standards for business communication\n   - Ensure clarity and proper grammar\n   - Keep formatting clean and readable",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "features": [],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-05T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
